@@ -1,0 +1,22 @@
+# name	kind	hex
+# Video and configuration payloads test framing only. Their small NAL units are synthetic.
+hello	valid	ED DA 01 00 1B 00 00 00 00 00 00 00 00 00 00 00 01 00 01 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 29 01 80 07 38 04 1E 00
+hello_ack	valid	ED DA 02 00 26 00 00 00 00 00 00 00 00 00 00 00 01 00 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F 01 00 00 00 80 07 38 04 1E 00 80 96 98 00 01 00 01 00 67 68
+video_idr	valid	ED DA 10 01 09 00 00 00 01 02 03 04 05 06 07 08 01 00 00 00 00 00 00 01 65
+heartbeat	valid	ED DA 20 00 00 00 00 00 00 00 00 00 00 00 00 00
+request_keyframe	valid	ED DA 21 00 04 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00
+set_format	valid	ED DA 22 00 14 00 00 00 00 00 00 00 00 00 00 00 02 00 00 00 00 05 D0 02 1E 00 40 4B 4C 00 01 00 01 00 67 68
+format_ready	valid	ED DA 23 00 04 00 00 00 00 00 00 00 00 00 00 00 02 00 00 00
+unknown_type	invalid-header	ED DA FF 00 00 00 00 00 00 00 00 00 00 00 00 00
+swapped_magic	invalid-header	DA ED 20 00 00 00 00 00 00 00 00 00 00 00 00 00
+control_flags	invalid-header	ED DA 20 01 00 00 00 00 00 00 00 00 00 00 00 00
+control_timestamp	invalid-header	ED DA 20 00 00 00 00 00 01 00 00 00 00 00 00 00
+video_oversize	invalid-header	ED DA 10 00 05 00 40 00 00 00 00 00 00 00 00 00
+video_too_short	invalid-header	ED DA 10 00 08 00 00 00 00 00 00 00 00 00 00 00
+truncated_header	truncated	ED DA 20 00 00
+truncated_body	truncated	ED DA 23 00 04 00 00 00 00 00 00 00 00 00 00 00 02 00
+unsigned_overflow	invalid-header	ED DA 10 00 FF FF FF FF 00 00 00 00 00 00 00 00
+reserved_video_flag	invalid-header	ED DA 10 02 09 00 00 00 00 00 00 00 00 00 00 00
+zero_format_id	invalid-payload	ED DA 23 00 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+missing_pps	invalid-payload	ED DA 22 00 14 00 00 00 00 00 00 00 00 00 00 00 02 00 00 00 00 05 D0 02 1E 00 40 4B 4C 00 02 00 00 00 67 00
+wrong_annex_b_prefix	invalid-payload	ED DA 10 01 09 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 01 65 00

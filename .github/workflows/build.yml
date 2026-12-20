@@ -1,0 +1,65 @@
+name: Build and verify
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Ensure Android SDK 35 and Build Tools 36
+        shell: pwsh
+        run: |
+          $sdk=$env:ANDROID_HOME
+          if (!(Test-Path "$sdk\platforms\android-35\android.jar") -or !(Test-Path "$sdk\build-tools\36.0.0\aapt2.exe")) {
+            & "$sdk\cmdline-tools\latest\bin\sdkmanager.bat" "--sdk_root=$sdk" 'platforms;android-35' 'build-tools;36.0.0'
+            if ($LASTEXITCODE) { throw 'SDK installation failed' }
+          }
+      - name: Verify sources, tests, MSI, Android builds and file digests
+        shell: pwsh
+        run: ./scripts/ci.ps1 -Output ./dist/ci
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name != 'pull_request'
+        with:
+          name: panedroid-preview
+          path: dist/ci/
+          if-no-files-found: error
+          retention-days: 14
+
+  provenance:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'hcn435/PaneDroid' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: panedroid-preview
+          path: verified
+      - name: Check the manifest before attestation
+        working-directory: verified
+        run: sha256sum --strict -c SHA256SUMS.txt
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            verified/*.zip
+            verified/*.msi
+            verified/*.apk
+            verified/SHA256SUMS.txt
+          create-storage-record: false

@@ -1,0 +1,42 @@
+name: Bug report / 故障反馈
+description: Report a reproducible problem with setup, connection or display
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "安全问题请按 SECURITY.md 私密报告。Remove addresses, serials and private screen content."
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit / 版本或提交
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Connection / 连接方式
+      options:
+        - USB
+        - Wi-Fi
+        - Both / 两者
+        - Setup or other / 安装或其他
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment / 测试环境
+      description: Windows version, GPU, driver, phone model, Android version, resolution
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps, expected and actual result / 复现步骤、预期及实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted diagnostic details / 已脱敏的日志片段
+      render: text

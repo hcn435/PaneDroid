@@ -1,0 +1,29 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace = 'local.extdisplay'
+    compileSdk = 35
+    buildToolsVersion = '36.0.0'
+    defaultConfig {
+        applicationId = 'io.github.hcn435.panedroid'
+        minSdk = 29
+        targetSdk = 35
+        versionCode = (providers.gradleProperty('paneCode').orElse('104').get()).toInteger()
+        versionName = providers.gradleProperty('paneVersion').orElse('0.1.4').get()
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix = '.dev'
+            versionNameSuffix = '-dev'
+            manifestPlaceholders = [appLabel: 'PaneDroid 开发版']
+        }
+        release {
+            minifyEnabled = false
+            manifestPlaceholders = [appLabel: 'PaneDroid 拓屏']
+        }
+    }
+    sourceSets.main.manifest.srcFile 'AndroidManifest.xml'
+}
+dependencies {
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.2.10'
+}

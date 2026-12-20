@@ -1,0 +1,68 @@
+# Build output
+/build/
+/out/
+*.obj
+*.exe
+*.dll
+*.lib
+*.pdb
+*.ilk
+*.exp
+*.res
+
+# Android build artifacts
+/android/build/
+/android/probes/**/build/
+*.apk
+*.dex
+*.class
+*.jar
+*.keystore
+*.jks
+
+# Local runtime state (certificates, credentials, logs)
+/state/
+**/state/
+*.pfx
+*.pwd
+*.log
+
+# Probes that carry captured media are large; the tools stay, the output does not
+/server/probes/*.mp4
+/android/probes/**/assets/*.mp4
+
+# Toolchain extracted from NuGet packages
+/toolchain/
+**/toolchain/
+
+# Editor and OS noise
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+desktop.ini
+
+/dist/
+*.p12
+*.bin
+*.key
+*.pem
+/PaneDroid-*-preview.zip
+*.dpapi
+/PaneDroid-*-local-test.zip
+
+# Android Studio and caches. Ship only the verified Gradle bootstrap JAR.
+**/.gradle/
+**/.kotlin/
+**/build/
+**/local.properties
+**/__pycache__/
+*.pyc
+*.env
+*.cer
+*.crt
+*.msi
+*.zip
+!/android/gradle/wrapper/gradle-wrapper.jar
